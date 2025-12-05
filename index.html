@@ -1,0 +1,35 @@
+<h2>Dinheiro guardado</h2>
+
+  <div class="grid" style="grid-template-columns: 2fr 1fr 0.8fr;">
+    <input
+      type="text"
+      id="descricaoGuardado"
+      placeholder="Ex: Cofrinho, Poupança, PIX separado..."
+    >
+    <input
+      type="number"
+      id="valorGuardado"
+      step="0.01"
+      placeholder="0,00"
+    >
+    <button type="button" class="btn" onclick="adicionarGuardado()">
+      Adicionar
+    </button>
+  </div>
+
+  <table id="tabelaGuardado" style="width:100%; border-collapse: collapse; margin-top: 10px;">
+    <thead>
+      <tr style="background:#f3f4f6;">
+        <th style="text-align:left; padding:6px; border:1px solid #e5e7eb;">Descrição</th>
+        <th style="text-align:right; padding:6px; border:1px solid #e5e7eb;">Valor (R$)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- linhas serão criadas pelo JavaScript -->
+    </tbody>
+  </table>
+
+  <p style="margin-top:10px;">
+    Total de dinheiro guardado:
+    <span class="destaque" id="totalGuardado">R$ 0,00</span>
+  </p>]
