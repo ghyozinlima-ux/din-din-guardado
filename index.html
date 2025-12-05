@@ -3,117 +3,82 @@
 <head>
   <meta charset="UTF-8">
   <title>Dinheiro guardado</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f3f4f6;
-      margin: 0;
-      padding: 20px;
-    }
-
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      background: #fff;
-      padding: 20px;
-      border-radius: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
-    }
-
-    h1 {
-      margin-top: 0;
-    }
-
-    input[type="text"],
-    input[type="number"] {
-      padding: 4px 6px;
-      border-radius: 4px;
-      border: 1px solid #ccc;
-      box-sizing: border-box;
-    }
-
-    .linha-add {
-      display: grid;
-      grid-template-columns: 2fr 1fr auto;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .btn {
-      padding: 4px 10px;
-      border: none;
-      background: #2563eb;
-      color: #fff;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-
-    .btn:hover {
-      background: #1d4ed8;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-    }
-
-    th, td {
-      padding: 6px;
-      border: 1px solid #e5e7eb;
-    }
-
-    th {
-      background: #f3f4f6;
-      text-align: left;
-    }
-
-    td.valor {
-      text-align: right;
-    }
-
-    .destaque {
-      font-weight: bold;
-    }
-  </style>
 </head>
 <body>
-<div class="container">
   <h1>Dinheiro guardado</h1>
 
-  <div class="linha-add">
-    <input
-      type="text"
-      id="descricaoGuardado"
-      placeholder="Ex: Cofrinho, Poupança, PIX"
-    >
-    <input
-      type="number"
-      id="valorGuardado"
-      step="0.01"
-      placeholder="0,00"
-    >
-    <button type="button" class="btn" onclick="adicionarGuardado()">
-      Adicionar
-    </button>
-  </div>
+  <input
+    type="text"
+    id="descricaoGuardado"
+    placeholder="Ex: Cofrinho, Poupança, PIX"
+  >
+  <input
+    type="number"
+    id="valorGuardado"
+    step="0.01"
+    placeholder="0,00"
+  >
+  <button type="button" onclick="adicionarGuardado()">
+    Adicionar
+  </button>
 
-  <table id="tabelaGuardado">
-    <thead>
-      <tr>
-        <th>Descrição</th>
-        <th>Valor (R$)</th>
-      </tr>
-    </thead>
-    <tbody>
-      <!-- linhas criadas via JS -->
-    </tbody>
-  </table>
-
-  <p style="margin-top:10px;">
-    Total de dinheiro guardado:
-    <span class="destaque" id="totalGuardado">R$ 0,00</span>
+  <p>Total de dinheiro guardado:
+    <span id="totalGuardado">R$ 0,00</span>
   </p>
-</div>
+
+  <script>
+    // função de formatação
+    function formatar(valor) {
+      return 'R$ ' + valor.toFixed(2).replace('.', ',');
+    }
+
+    // lista em memória
+    let listaGuardado = [];
+
+    // ao carregar a página, lê o que estiver salvo
+    function carregarGuardado() {
+      const salvo = localStorage.getItem('dinheiro_guardado');
+      if (salvo) {
+        try {
+          listaGuardado = JSON.parse(salvo);
+        } catch (e) {
+          listaGuardado = [];
+        }
+      }
+      atualizarTotalGuardado();
+    }
+
+    // salva no localStorage
+    function salvarGuardado() {
+      localStorage.setItem('dinheiro_guardado', JSON.stringify(listaGuardado));
+    }
+
+    // ESTA É A FUNÇÃO CHAMADA PELO BOTÃO
+    function adicionarGuardado() {
+      const valorInput = document.getElementById('valorGuardado');
+      const valor = parseFloat((valorInput.value || '0').replace(',', '.')) || 0;
+
+      if (valor <= 0) {
+        alert('Informe um valor maior que zero para guardar.');
+        return;
+      }
+
+      listaGuardado.push({ valor: valor });
+      valorInput.value = '';
+
+      atualizarTotalGuardado();
+      salvarGuardado();
+    }
+
+    // soma tudo e mostra no span
+    function atualizarTotalGuardado() {
+      let total = 0;
+      listaGuardado.forEach(item => total += item.valor);
+      document.getElementById('totalGuardado').textContent = formatar(total);
+    }
+
+    // chama carregarGuardado quando a página abre
+    window.addEventListener('load', carregarGuardado);
+  </script>
 </body>
 </html>
