@@ -1,10 +1,91 @@
-<h2>Dinheiro guardado</h2>
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Dinheiro guardado</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      margin: 0;
+      padding: 20px;
+    }
 
-  <div class="grid" style="grid-template-columns: 2fr 1fr 0.8fr;">
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      margin-top: 0;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      padding: 4px 6px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+      box-sizing: border-box;
+    }
+
+    .linha-add {
+      display: grid;
+      grid-template-columns: 2fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      padding: 4px 10px;
+      border: none;
+      background: #2563eb;
+      color: #fff;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+    }
+
+    th, td {
+      padding: 6px;
+      border: 1px solid #e5e7eb;
+    }
+
+    th {
+      background: #f3f4f6;
+      text-align: left;
+    }
+
+    td.valor {
+      text-align: right;
+    }
+
+    .destaque {
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>Dinheiro guardado</h1>
+
+  <div class="linha-add">
     <input
       type="text"
       id="descricaoGuardado"
-      placeholder="Ex: Cofrinho, Poupança, PIX separado..."
+      placeholder="Ex: Cofrinho, Poupança, PIX"
     >
     <input
       type="number"
@@ -17,19 +98,22 @@
     </button>
   </div>
 
-  <table id="tabelaGuardado" style="width:100%; border-collapse: collapse; margin-top: 10px;">
+  <table id="tabelaGuardado">
     <thead>
-      <tr style="background:#f3f4f6;">
-        <th style="text-align:left; padding:6px; border:1px solid #e5e7eb;">Descrição</th>
-        <th style="text-align:right; padding:6px; border:1px solid #e5e7eb;">Valor (R$)</th>
+      <tr>
+        <th>Descrição</th>
+        <th>Valor (R$)</th>
       </tr>
     </thead>
     <tbody>
-      <!-- linhas serão criadas pelo JavaScript -->
+      <!-- linhas criadas via JS -->
     </tbody>
   </table>
 
   <p style="margin-top:10px;">
     Total de dinheiro guardado:
     <span class="destaque" id="totalGuardado">R$ 0,00</span>
-    <p>
+  </p>
+</div>
+</body>
+</html>
